@@ -1,15 +1,14 @@
 package com.devonfw.mts.cucumber.pages;
 
 import com.devonfw.mts.cucumber.data.CukesUser;
-import org.openqa.selenium.By;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class LoginPage {
-    private static final By USERNAME_SELECTOR = By.name("username");
-    private static final By PASSWORD_SELECTOR = By.name("password");
-    private static final By LOGIN_SELECTOR = By.name("submitLogin");
+    private static final String USERNAME_SELECTOR = "[name='username']";
+    private static final String PASSWORD_SELECTOR = "[name='password']";
+    private static final String LOGIN_SELECTOR = "[name='submitLogin']";
 
     @Autowired
     private WidgetHelper helper;

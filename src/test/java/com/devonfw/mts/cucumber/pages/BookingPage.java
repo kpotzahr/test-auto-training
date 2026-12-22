@@ -6,22 +6,20 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
-import org.openqa.selenium.By;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.devonfw.mts.shared.CustomBy;
 import com.devonfw.mts.shared.DateTimeUtils;
 
 @Component
 public class BookingPage {
-    private static final By DATE_SELECTOR = CustomBy.testId("booking-date-input");
-    private static final By NAME_SELECTOR = CustomBy.testId("booking-name-input");
-    private static final By EMAIL_SELECTOR = CustomBy.testId("booking-email-input");
-    private static final By GUESTS_SELECTOR = CustomBy.testId("booking-guests-input");
-    private static final By ACCEPT_SELECTOR = CustomBy.testId("booking-accept-terms-checkbox");
-    private static final By BOOK_TABLE_SELECTOR = CustomBy.testId("booking-submit-button");
-    private static final By CONFIRM_SELECTOR = CustomBy.testId("booking-send-button");
+    private static final String DATE_SELECTOR = "[data-testid='booking-date-input']";
+    private static final String NAME_SELECTOR = "[data-testid='booking-name-input']";
+    private static final String EMAIL_SELECTOR = "[data-testid='booking-email-input']";
+    private static final String GUESTS_SELECTOR = "[data-testid='booking-guests-input']";
+    private static final String ACCEPT_SELECTOR = "[data-testid='booking-accept-terms-checkbox']";
+    private static final String BOOK_TABLE_SELECTOR = "[data-testid='booking-submit-button']";
+    private static final String CONFIRM_SELECTOR = "[data-testid='booking-send-button']";
 
     private static final String TABLE_SUCCESFULLY_BOOKED = "Table succesfully booked";
 

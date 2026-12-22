@@ -1,51 +1,39 @@
 package com.devonfw.mts.cucumber.pages.widgets;
 
-import java.time.Duration;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
 public class Widget {
-    private final WebDriver searchContext;
-    private final By selector;
+    private final Page page;
+    private final String selector;
 
-    public Widget(By selector, WebDriver searchContext)  {
-        this.searchContext = searchContext;
+    public Widget(String selector, Page page) {
+        this.page = page;
         this.selector = selector;
     }
 
     public void click() {
-        (new WebDriverWait(searchContext, Duration.ofSeconds(10))).
-                until(ExpectedConditions.elementToBeClickable(getWebElement()));
-        getWebElement().click();
+        locator().click();
     }
 
-    protected void clickViaJavascript(WebElement element) {
-        scrollTo(element);
-        (new WebDriverWait(searchContext, Duration.ofSeconds(10))).
-                until(ExpectedConditions.elementToBeClickable(element));
-        JavascriptExecutor executor = (JavascriptExecutor) searchContext;
-        executor.executeScript("arguments[0].click();", element);
+    protected void clickViaJavascript(Locator locator) {
+        scrollTo(locator);
+        locator.evaluate("element => element.click()");
     }
 
-    protected void scrollTo(WebElement element) {
-        JavascriptExecutor executor = (JavascriptExecutor) searchContext;
-        executor.executeScript("arguments[0].scrollIntoView();", element);
+    protected void scrollTo(Locator locator) {
+        locator.evaluate("element => element.scrollIntoView()");
     }
 
     public boolean isEnabled() {
-        return getWebElement().isEnabled();
+        return locator().isEnabled();
     }
 
-    public WebElement getWebElement() {
-        return searchContext.findElement(selector);
+    public Locator locator() {
+        return page.locator(selector);
     }
 
     public String getText() {
-        return getWebElement().getText();
+        return locator().textContent();
     }
 }

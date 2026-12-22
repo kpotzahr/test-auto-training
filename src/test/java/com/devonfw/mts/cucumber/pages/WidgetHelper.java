@@ -1,7 +1,6 @@
 package com.devonfw.mts.cucumber.pages;
 
 import com.devonfw.mts.cucumber.pages.widgets.*;
-import org.openqa.selenium.By;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -10,23 +9,23 @@ public class WidgetHelper {
     @Autowired
     private BrowserAccess browserAccess;
 
-    public Widget widget(By by) {
-        return new Widget(by, browserAccess.webDriver());
+    public Widget widget(String selector) {
+        return new Widget(selector, browserAccess.page());
     }
 
-    public Button button(By by) {
-        return new Button(by, browserAccess.webDriver());
+    public Button button(String selector) {
+        return new Button(selector, browserAccess.page());
     }
 
-    public Inputfield inputfield(By by) {
-        return new Inputfield(by, browserAccess.webDriver());
+    public Inputfield inputfield(String selector) {
+        return new Inputfield(selector, browserAccess.page());
     }
 
-    public Checkbox checkbox(By by) {
-        return new Checkbox(by, browserAccess.webDriver());
+    public Checkbox checkbox(String selector) {
+        return new Checkbox(selector, browserAccess.page());
     }
 
     public Snackbar snackbar() {
-        return new Snackbar(browserAccess.webDriver());
+        return new Snackbar(browserAccess.page());
     }
 }

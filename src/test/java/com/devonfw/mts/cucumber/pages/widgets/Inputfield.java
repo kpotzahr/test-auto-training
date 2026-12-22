@@ -1,31 +1,27 @@
 package com.devonfw.mts.cucumber.pages.widgets;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.PlaywrightException;
 
 public class Inputfield extends Widget {
-    public Inputfield(By selector, WebDriver searchContext) {
-        super(selector, searchContext);
+    public Inputfield(String selector, Page page) {
+        super(selector, page);
     }
 
     public void enter(String text) {
-        WebElement element = getWebElement();
-        element.sendKeys(Keys.CONTROL + "a");
-        element.sendKeys(Keys.DELETE);
-        element.sendKeys(text);
-        // retry if text could not be set
-        if (!getDisplayedText().equals(text)) {
-            element.sendKeys(Keys.CONTROL + "a");
-            element.sendKeys(Keys.DELETE);
-            element.sendKeys(text);
+        try {
+            locator().fill(text);
+        } catch (PlaywrightException exc) {
+            // number inputs refuse non-numeric text; set it via javascript so the field ends up
+            // empty, just like if the characters had been typed and discarded by the browser
+            locator().evaluate("(element, value) => { element.value = value;"
+                    + " element.dispatchEvent(new Event('input', { bubbles: true }));"
+                    + " element.dispatchEvent(new Event('change', { bubbles: true })); }", text);
         }
     }
 
     public String getDisplayedText() {
-        WebElement element = getWebElement();
-        String value = element.getAttribute("value");
-        return (null == value || value.isEmpty()) ? element.getText() : value;
+        String value = locator().inputValue();
+        return (null == value || value.isEmpty()) ? getText() : value;
     }
 }

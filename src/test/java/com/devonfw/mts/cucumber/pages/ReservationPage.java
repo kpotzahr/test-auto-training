@@ -4,25 +4,24 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.StaleElementReferenceException;
-import org.openqa.selenium.WebElement;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.devonfw.mts.cucumber.data.CukesBookingData;
 import com.devonfw.mts.shared.DateTimeUtils;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
 @Component
 public class ReservationPage {
-    private static final By TABLE_ROWS_SELECTOR = By.xpath("//tbody/tr");
-    private static final By FILTER_SELECTOR = By.cssSelector("#mat-expansion-panel-header-1");
-    private static final By EMAIL_INPUT_SELECTOR = By.name("email");
-    private static final By SUBMIT_SELECTOR = By.xpath("//button[@type='submit']");
+    private static final String TABLE_ROWS_SELECTOR = "tbody tr";
+    private static final String FILTER_SELECTOR = "#mat-expansion-panel-header-1";
+    private static final String EMAIL_INPUT_SELECTOR = "[name='email']";
+    private static final String SUBMIT_SELECTOR = "button[name='reservationApplyFilters']";
 
-    private static final By COLUMN_BOOKING_DATE_SEARCH = By.className("cdk-column-bookingDate");
-    private static final By COLUMN_EMAIL_SEARCH = By.className("cdk-column-email");
-    private static final By COLUMN_BOOKING_TOKEN_SEARCH = By.className("cdk-column-bookingToken");
+    private static final String COLUMN_BOOKING_DATE_SEARCH = ".cdk-column-bookingDate";
+    private static final String COLUMN_EMAIL_SEARCH = ".cdk-column-email";
+    private static final String COLUMN_BOOKING_TOKEN_SEARCH = ".cdk-column-bookingToken";
 
     @Autowired
     private WidgetHelper helper;
@@ -37,29 +36,28 @@ public class ReservationPage {
 
     private void filterByEmail(String email) {
         helper.widget(FILTER_SELECTOR).click();
-        List<WebElement> inputs = browserAccess.webDriver().findElements(EMAIL_INPUT_SELECTOR);
-        inputs.get(1).sendKeys(email);
+        browserAccess.page().locator(EMAIL_INPUT_SELECTOR).nth(1).fill(email);
         helper.widget(SUBMIT_SELECTOR).click();
     }
 
     private List<CukesBookingData> getReservationsFromTable() {
-        try {
-            return getReservationsFromTableInternal();
-        } catch (StaleElementReferenceException exc) {
-            return getReservationsFromTableInternal();
-        }
-    }
-
-    private List<CukesBookingData> getReservationsFromTableInternal() {
         List<CukesBookingData> reservations = new ArrayList<>();
-        List<WebElement> reservationsLines = browserAccess.webDriver().findElements(TABLE_ROWS_SELECTOR);
+        Page page = browserAccess.page();
+        List<Locator> reservationLines = page.locator(TABLE_ROWS_SELECTOR).all();
 
-        for (WebElement reservationLine : reservationsLines) {
-            Instant date = DateTimeUtils.parseUiDateTime(reservationLine.findElement(COLUMN_BOOKING_DATE_SEARCH).getText());            String email = reservationLine.findElement(COLUMN_EMAIL_SEARCH).getText();
-            String id = reservationLine.findElement(COLUMN_BOOKING_TOKEN_SEARCH).getText();
+        for (Locator reservationLine : reservationLines) {
+            Instant date = DateTimeUtils.parseUiDateTime(
+                    getCellText(reservationLine, COLUMN_BOOKING_DATE_SEARCH));
+            String email = getCellText(reservationLine, COLUMN_EMAIL_SEARCH);
+            String id = getCellText(reservationLine, COLUMN_BOOKING_TOKEN_SEARCH);
             reservations.add(new CukesBookingData(date, email, id));
         }
         return reservations;
+    }
+
+    private String getCellText(Locator row, String columnSelector) {
+        String text = row.locator(columnSelector).textContent();
+        return null == text ? "" : text.trim();
     }
 
 }
