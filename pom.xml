@@ -18,17 +18,23 @@
 
 
         <!-- General tools -->
-        <spring.version>6.1.2</spring.version>
+        <spring.version>7.0.12</spring.version>
+        <jackson.version>2.23.1</jackson.version>
+        <!-- jackson 3.x is pulled transitively by rest-assured's json-schema-validator;
+             3.2.4 has known CVEs, 3.3.1 is the fixed release -->
+        <jackson3.version>3.3.1</jackson3.version>
+        <!-- handlebars is pulled transitively by wiremock; 4.3.1 has a path traversal CVE, fixed in 4.5.2 -->
+        <handlebars.version>4.6.1</handlebars.version>
 
         <!-- Test tools -->
         <cucumber.version>7.15.0</cucumber.version>
-        <rest-assured.version>5.4.0</rest-assured.version>
+        <rest-assured.version>7.0.1</rest-assured.version>
         <junit.version>5.7.0</junit.version>
-        <mockito.version>2.10.0</mockito.version>
-        <assertj.version>3.18.1</assertj.version>
+        <mockito.version>5.25.0</mockito.version>
+        <assertj.version>3.27.7</assertj.version>
         <selenium.version>4.16.1</selenium.version>
         <playwright.version>1.66.1</playwright.version>
-        <wiremock.version>3.3.1</wiremock.version>
+        <wiremock.version>3.13.3</wiremock.version>
 
         <!-- Static analyze settings -->
         <formatter-maven-plugin.version>2.7.1</formatter-maven-plugin.version>
@@ -95,19 +101,19 @@
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
-            <version>2.11.2</version>
+            <version>${jackson.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>2.11.2</version>
+            <version>${jackson.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>2.7.4</version>
+            <version>${jackson.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -138,6 +144,12 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>spring-mock-mvc</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
             <version>${rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
@@ -182,5 +194,28 @@
         </dependency>
 
     </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson3.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>tools.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson3.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.github.jknack</groupId>
+                <artifactId>handlebars</artifactId>
+                <version>${handlebars.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
 </project>
