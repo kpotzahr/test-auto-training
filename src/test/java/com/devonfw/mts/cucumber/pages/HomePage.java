@@ -1,14 +1,13 @@
 package com.devonfw.mts.cucumber.pages;
 
-import org.openqa.selenium.By;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
 public class HomePage {
-    private static final By LOGIN_BUTTON_SELECTOR = By.name("login");
-    private static final By BOOK_TABLE_SELECTOR = By.xpath("//a[@routerlink='/bookTable']");
+    private static final String LOGIN_BUTTON_SELECTOR = "[name='login']";
+    private static final String BOOK_TABLE_SELECTOR = "a[routerlink='/bookTable']";
 
     @Autowired
     private WidgetHelper helper;
@@ -21,8 +20,7 @@ public class HomePage {
 
 
     public void open() {
-        browserAccess.webDriver().navigate().to(homepageUrl);
-
+        browserAccess.page().navigate(homepageUrl);
     }
 
     public void openBookingSection() {
@@ -34,7 +32,8 @@ public class HomePage {
     }
 
     public void waitForDisplayedLoginName(String expectedName) {
-        browserAccess.webDriver().findElement(
-                By.xpath("//div//span[@class ='forDesktop'][contains(text(), '" + expectedName + "')]"));
+        browserAccess.page().locator(
+                "//div//span[contains(@class, 'forDesktop')][contains(text(), '" + expectedName + "')]")
+                .waitFor();
     }
 }

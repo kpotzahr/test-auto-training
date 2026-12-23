@@ -1,25 +1,25 @@
 package com.devonfw.mts.cucumber.pages.widgets;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
 
 public class Checkbox extends Widget {
 
-    public static final By SQUARE_SELECTOR = By.className("mat-checkbox-inner-container");
+    public static final String SQUARE_SELECTOR = ".mat-checkbox-inner-container";
+    private static final String INPUT_SELECTOR = ".mat-checkbox-input";
 
-    public Checkbox(By selector, WebDriver searchContext) {
-        super(selector, searchContext);
+    public Checkbox(String selector, Page page) {
+        super(selector, page);
     }
 
     @Override
     public void click() {
-        WebElement square = getWebElement().findElement(SQUARE_SELECTOR);
+        Locator square = locator().locator(SQUARE_SELECTOR);
         clickViaJavascript(square);
     }
 
     public void select(boolean selected) {
-        String checked = getWebElement().findElement(By.cssSelector(".mat-checkbox-input")).getAttribute("aria-checked");
+        String checked = locator().locator(INPUT_SELECTOR).getAttribute("aria-checked");
         if (selected != Boolean.parseBoolean(checked)) {
             click();
         }

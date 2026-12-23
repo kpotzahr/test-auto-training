@@ -1,10 +1,9 @@
 package com.devonfw.mts.cucumber.pages.widgets;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
+import com.microsoft.playwright.Page;
 
 public class Button extends Widget {
-    public Button(By selector, WebDriver searchContext) {
-        super(selector, searchContext);
+    public Button(String selector, Page page) {
+        super(selector, page);
     }
 }
