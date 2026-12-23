@@ -1,11 +1,13 @@
 package com.devonfw.mts.cucumber.pages;
 
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.devonfw.mts.shared.DateTimeUtils;
 
 @Component
 public class ConfirmationPage {
@@ -14,6 +16,11 @@ public class ConfirmationPage {
     private static final String EMAIL_SELECTOR = "[data-testid='email-value']";
     private static final String GUESTS_SELECTOR = "[data-testid='guests-value']";
     private static final String CONFIRM_SELECTOR = "[data-testid='booking-send-button']";
+
+    private static final DateTimeFormatter DATE_TIME_FORMATTER =
+            DateTimeFormatter.ofPattern("MM/dd/yyyy, h:mm a")
+                    .withLocale(Locale.getDefault())
+                    .withZone(ZoneId.systemDefault());
 
     @Autowired
     private WidgetHelper helper;
@@ -35,6 +42,6 @@ public class ConfirmationPage {
     }
 
     public Instant getBookingDateTime() {
-        return DateTimeUtils.parseUiDateTime(helper.widget(BOOKING_DATE_TIME_SELECTOR).getText());
+        return DATE_TIME_FORMATTER.parse(helper.widget(BOOKING_DATE_TIME_SELECTOR).getText(), Instant::from);
     }
 }
